@@ -37,7 +37,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pages: write
     concurrency:
       group: github-pages
       cancel-in-progress: false
@@ -64,8 +63,19 @@ jobs:
                 commit -m "Publish ${GITHUB_SHA}"
             git push origin HEAD:gh-pages
           fi
-      # A branch push made with GITHUB_TOKEN won't trigger a Pages build on its own.
-      - name: Request a build of the configured Pages branch
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      # This repository's Pages integration already builds on gh-pages updates.
+      - name: Verify the live homepage and résumé
+        timeout-minutes: 6
+        run: |
+          site="https://$(cat dist/CNAME)"
+          for attempt in {1..20}; do
+            probe="deploy=$GITHUB_RUN_ID-$attempt"
+            if curl -fsS --max-time 10 "$site/?$probe" | cmp -s dist/index.html - &&
+               curl -fsS --max-time 10 "$site/documents/resume.pdf?$probe" | cmp -s dist/documents/resume.pdf -; then
+              echo "Live files match the build for $GITHUB_SHA"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::The live homepage or résumé does not match the build"
+          exit 1

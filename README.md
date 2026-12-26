@@ -38,7 +38,7 @@ Replace `public/documents/resume.pdf` to update all résumé links. The header a
 
 ## GitHub Pages
 
-Pull requests to `main` run a clean install, tests and a production build. On a push to `main`, a separate job copies that build to the existing `gh-pages` branch and [requests a Pages build](https://docs.github.com/en/rest/pages/pages#request-a-github-pages-build). The workflow assumes Pages publishes from the root of that branch. Keep `public/CNAME` in the build to preserve the custom domain.
+Pull requests to `main` run a clean install, tests and a production build. On a push to `main`, a separate job copies the build to the existing `gh-pages` branch. GitHub Pages publishes from the root of that branch. The job then checks that the homepage and résumé at the custom domain match the build. Keep `public/CNAME` in the build to preserve the domain.
 
 ## Credits
 
