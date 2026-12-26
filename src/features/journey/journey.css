@@ -1,0 +1,90 @@
+#root {
+  isolation: isolate;
+  overflow: clip;
+  background: #020305;
+}
+.sky,
+.sky canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.sky {
+  z-index: -1;
+}
+.sky canvas:first-child {
+  opacity: 0.82;
+}
+.sky canvas:last-child {
+  mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+}
+:root:has(.home.paused) {
+  scroll-behavior: auto;
+}
+.arrival {
+  --approach: 0;
+  transform-origin: 50% 25%;
+  transform: translateY(calc(var(--approach) * 6vh)) scale(calc(1 - var(--approach) * 0.14));
+  opacity: calc(1 - var(--approach) * 0.94);
+}
+.planet-point {
+  position: absolute;
+  translate: -50% -50%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+}
+.planet-point:not(.ready) {
+  background:
+    radial-gradient(circle at 20% 32%, transparent, #01040acc 55%, #010307 74%),
+    var(--map) center / cover;
+}
+.planet-point::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  border-radius: 50%;
+  z-index: -1;
+  background: radial-gradient(circle, var(--glow), transparent 69%);
+}
+#about .planet-point {
+  --map: url(../../assets/orbit/moon.webp);
+  --glow: #4161a239;
+  top: 50%;
+  left: 81%;
+  width: min(40%, 60vh);
+}
+#experience .planet-point {
+  --map: url(../../assets/orbit/mars.webp);
+  --glow: #b74c2a38;
+  width: 66%;
+  top: min(42%, 480px);
+  left: 106%;
+}
+#projects .planet-point {
+  --map: url(../../assets/orbit/saturn.webp);
+  --glow: #efbb7a30;
+  width: min(24%, 32vh);
+  left: 78%;
+  top: clamp(143px, 20vh, 248px);
+}
+@media (max-width: 680px) {
+  #about .planet-point {
+    left: 57%;
+    width: min(59%, 258px);
+    top: clamp(130px, 36vw, 174px);
+  }
+  #experience .planet-point {
+    width: 82%;
+    left: 92%;
+    top: clamp(90px, 20vw, 145px);
+  }
+  #projects .planet-point {
+    width: 44%;
+    left: 57%;
+    top: clamp(125px, 34vw, 210px);
+  }
+}

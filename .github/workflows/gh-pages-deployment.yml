@@ -1,34 +1,71 @@
-name: Build and Deploy React App to GitHub Pages
+name: Test and build portfolio
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
-  build-push-gcr:
-    name: Build and Deploy
+  build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v2
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v3
+      - uses: actions/checkout@v7
         with:
-          node-version: "18"
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-artifact@v7
+        if: github.event_name == 'push'
+        with:
+          name: website
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
 
-      - name: Install Dependencies
-        run: npm install --force
-
-      - name: Build
-        run: npm run build
-
-      - name: Configure Git
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: published
+          persist-credentials: true
+      - uses: actions/download-artifact@v8
+        with:
+          name: website
+          path: dist
+      - name: Publish the built site to the existing Pages branch
+        working-directory: published
         run: |
-          git config --global user.name 'Omar Abdelhadi'
-          git config --global user.email 'omarabdelhadi@cmail.carleton.ca'
-          git remote set-url origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}
-
-      - name: Deploy
-        run: npm run deploy
+          test -s ../dist/index.html && test -s ../dist/CNAME || exit 1
+          rsync -a --delete --exclude='.git' ../dist/ ./
+          touch .nojekyll
+          git add --all
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' \
+                -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+                commit -m "Publish ${GITHUB_SHA}"
+            git push origin HEAD:gh-pages
+          fi
+      # A branch push made with GITHUB_TOKEN won't trigger a Pages build on its own.
+      - name: Request a build of the configured Pages branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

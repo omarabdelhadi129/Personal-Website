@@ -1,0 +1,485 @@
+h1 {
+  font-size: clamp(90px, min(8.85vw, 14.6svh), 154px);
+  line-height: 0.95;
+  margin: 0.215em 0 0.25em -0.055em;
+  font-weight: 650;
+  letter-spacing: -0.052em;
+}
+.actions,
+.hero-foot,
+.socials,
+.live,
+.station,
+.scroll-link {
+  display: flex;
+  align-items: center;
+}
+.home {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(720px, 100svh, 1250px);
+  display: grid;
+  align-items: center;
+  padding-block: 120px;
+  --departure: 0;
+}
+.space,
+.earth,
+.trajectory,
+.flight-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.space {
+  z-index: -1;
+  mask-image: linear-gradient(black 78%, transparent);
+}
+.earth {
+  top: 18%;
+  left: 10%;
+  height: 96%;
+  width: 103%;
+  background: center / 100% 100% url(/images/horizon.webp) no-repeat;
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(transparent, #000 20%);
+  scale: calc(1 + var(--departure) * 0.55);
+  translate: calc(var(--departure) * 15%) calc(var(--departure) * -12%);
+  opacity: calc(1 - var(--departure) * 1.7);
+}
+.space::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, #02030599, transparent 25%),
+    radial-gradient(ellipse at 20% 58%, #01020488, transparent 53%);
+}
+.trajectory {
+  z-index: 1;
+  pointer-events: none;
+  transform-origin: 60% 50%;
+  transform: translateY(calc(var(--departure) * 42%)) scale(calc(1 - var(--departure) * 0.87));
+  opacity: calc(1 - var(--departure) * 1.45);
+}
+.spacecraft {
+  position: absolute;
+  top: 38%;
+  left: 71%;
+  width: min(32%, 625px);
+  translate: -50% -50%;
+  pointer-events: auto;
+  transform: translate(var(--dx, 0), var(--dy, 0));
+  transition: transform 1.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.spacecraft > img {
+  width: 100%;
+  animation: drift 12s ease-in-out infinite;
+  filter: drop-shadow(4px 8px 18px #0006);
+  transition: scale 0.6s ease;
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(-2%) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(2%) rotate(1deg);
+  }
+}
+.spacecraft:hover img {
+  scale: 1.035;
+}
+.locator {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  right: 77%;
+  top: 12%;
+  flex-direction: row-reverse;
+  text-align: right;
+  text-shadow: 0 1px 6px #000;
+  white-space: nowrap;
+}
+.leader {
+  position: absolute;
+  left: calc(100% - 15px);
+  top: 50%;
+  width: clamp(38px, 5vw, 90px);
+  transform: rotate(40deg);
+  transform-origin: left;
+  height: 1px;
+  background: linear-gradient(90deg, #ff945b, #ffffff6b);
+}
+.reticle,
+.pause {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.reticle {
+  width: 29px;
+  height: 29px;
+  color: var(--accent);
+  border: 1px solid;
+  background: #0c0a0a;
+  position: relative;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+.reticle::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  animation: ping 3s infinite;
+}
+@keyframes ping {
+  from {
+    scale: 1;
+    opacity: 0.75;
+  }
+  75%,
+  100% {
+    scale: 1.85;
+    opacity: 0;
+  }
+}
+.spacecraft:is(:hover, :focus-visible) .reticle {
+  color: black;
+  background: var(--accent);
+}
+.craft-title {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+}
+.craft-title span {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  color: #d9dade;
+  margin-top: 3px;
+}
+.transmission {
+  stroke-dasharray: 4 1000;
+  animation: signal 8s linear infinite;
+}
+@keyframes signal {
+  0%,
+  48% {
+    stroke-dashoffset: -220;
+    opacity: 0;
+  }
+  56% {
+    opacity: 1;
+  }
+  86%,
+  100% {
+    stroke-dashoffset: -926;
+    opacity: 0;
+  }
+}
+.intro {
+  pointer-events: none;
+}
+.intro-copy {
+  pointer-events: auto;
+  width: fit-content;
+}
+.intro p {
+  line-height: 1.6;
+  font-size: clamp(18px, 1.4vw, 23px);
+  max-width: 23.7em;
+  font-weight: 400;
+  color: #b7b9c1;
+  letter-spacing: -0.019em;
+  text-wrap: balance;
+}
+.intro strong {
+  color: #f1f1f3;
+  font-weight: 500;
+}
+.actions {
+  gap: 16px;
+  margin-top: clamp(30px, 4.5vh, 52px);
+}
+.pause:hover {
+  background-color: #28292e;
+  border-color: #ffffff80;
+}
+.hero-foot {
+  position: absolute;
+  bottom: clamp(32px, 5.2vh, 72px);
+  inset-inline: 0;
+  justify-content: space-between;
+}
+.socials {
+  gap: 28px;
+}
+.socials a {
+  padding-block: 8px;
+  color: #e4e5ea;
+}
+.socials a:hover {
+  color: var(--accent);
+  transform: translateY(-3px);
+}
+.scroll-link {
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  color: #d3d4da;
+  gap: 14px;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+}
+.scroll-link span {
+  background: #ffffff59;
+  width: 1px;
+  height: 34px;
+  overflow: hidden;
+}
+.scroll-link span::after {
+  content: "";
+  width: 100%;
+  height: 50%;
+  display: block;
+  background: var(--accent);
+  animation: slide 2.4s ease-in-out infinite;
+}
+@keyframes slide {
+  0% {
+    transform: translateY(-100%);
+  }
+  80%,
+  100% {
+    transform: translateY(200%);
+  }
+}
+.paused *,
+.paused *::before,
+.paused *::after {
+  animation-play-state: paused !important;
+}
+.live {
+  gap: 24px;
+}
+.station {
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  gap: 10px;
+  color: #e5e6e9;
+}
+.station span {
+  height: 12px;
+  width: 1px;
+  background: #ffffff60;
+  margin: 0 3px;
+}
+.station svg {
+  color: var(--accent);
+}
+.pause {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ffffff4a;
+  background: #0004;
+}
+.pause svg {
+  stroke-width: 2;
+}
+.home .locator,
+.flight-line {
+  opacity: calc(1 - var(--departure) * 6);
+}
+@media (max-height: 740px) and (min-width: 901px) {
+  .home {
+    min-height: max(630px, 100svh);
+    padding-block: 100px;
+  }
+  h1 {
+    font-size: min(8vw, 14vh);
+  }
+  .hero-foot {
+    bottom: 24px;
+  }
+}
+@media (min-aspect-ratio: 2/1) {
+  .earth {
+    width: 93%;
+    left: 15%;
+    height: 110%;
+    top: 11%;
+  }
+  .spacecraft {
+    width: min(29%, 70vh);
+  }
+}
+@media (max-width: 1100px) {
+  h1 {
+    font-size: 8.9vw;
+  }
+  .craft-title {
+    font-size: 12px;
+  }
+  .intro p {
+    max-width: 22em;
+  }
+}
+@media (max-width: 900px) {
+  .home {
+    min-height: clamp(800px, 100svh, 1140px);
+    align-items: start;
+    padding-top: clamp(140px, 16svh, 210px);
+  }
+  .earth {
+    top: 42%;
+    width: 132%;
+    left: -9%;
+    height: 62%;
+  }
+  .spacecraft {
+    top: 52%;
+    left: 74%;
+    width: 38%;
+  }
+  .flight-line {
+    top: 24%;
+    height: 80%;
+  }
+  .intro p {
+    max-width: 45vw;
+    font-size: 17px;
+    text-wrap: balance;
+  }
+  .locator {
+    right: 42%;
+    top: -19%;
+  }
+  .leader {
+    transform: rotate(106deg);
+    width: 6vw;
+  }
+  h1 {
+    font-size: 10.8vw;
+  }
+  .scroll-link {
+    display: none;
+  }
+  .hero-foot {
+    bottom: 30px;
+  }
+}
+@media (max-width: 680px) {
+  .home {
+    padding: 0;
+    display: block;
+    min-height: clamp(765px, 100svh, 1000px);
+  }
+  .intro {
+    padding-top: clamp(108px, 13.8svh, 156px);
+  }
+  h1 {
+    font-size: clamp(60px, min(17.75vw, 8.7svh), 92px);
+    margin-top: 18px;
+    margin-bottom: 20px;
+  }
+  .intro p {
+    font-size: clamp(15px, 3.95vw, 18px);
+    max-width: 26em;
+    text-wrap: balance;
+    line-height: 1.55;
+  }
+  .actions {
+    margin-top: 23px;
+    gap: 12px;
+  }
+  .earth {
+    height: 47%;
+    width: 155%;
+    top: auto;
+    left: -29%;
+    bottom: -8%;
+  }
+  .spacecraft {
+    width: min(60%, 32svh, 290px);
+    left: 54%;
+    top: 70%;
+  }
+  .locator {
+    top: 10%;
+    right: 77%;
+    gap: 8px;
+  }
+  .leader {
+    transform: rotate(44deg);
+    width: 30px;
+    left: calc(100% - 11px);
+  }
+  .reticle {
+    width: 23px;
+    height: 23px;
+  }
+  .craft-title {
+    font-size: 10px;
+  }
+  .craft-title span {
+    font-size: 9px;
+  }
+  .flight-line {
+    height: 51%;
+    top: 47%;
+    left: -19%;
+    width: 125%;
+  }
+  .hero-foot {
+    bottom: 20px;
+  }
+
+  .socials {
+    gap: 20px;
+  }
+  .socials svg {
+    width: 19px;
+  }
+  .live {
+    gap: 12px;
+  }
+  .station {
+    font-size: 9px;
+    gap: 5px;
+    letter-spacing: 0.06em;
+  }
+  .station svg {
+    width: 13px;
+  }
+  .home .trajectory {
+    transform-origin: 50% 70%;
+  }
+}
+@media (min-width: 481px) and (max-width: 680px) {
+  .home {
+    min-height: clamp(850px, 100svh, 1040px);
+  }
+  .spacecraft {
+    top: 72%;
+  }
+}
+@media (max-width: 380px) {
+  .station time,
+  .station span {
+    display: none;
+  }
+  .locator {
+    right: 66%;
+    top: 7%;
+  }
+}

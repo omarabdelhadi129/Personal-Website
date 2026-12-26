@@ -1,0 +1,72 @@
+.close {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  position: absolute;
+  z-index: 2;
+  right: 16px;
+  top: 16px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  background: #0e1016cc;
+}
+.close:hover {
+  background-color: #28292e;
+  border-color: #ffffff80;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  color: inherit;
+  background: #0b0d11;
+  border: 1px solid #ffffff38;
+  border-radius: 18px;
+  width: min(690px, 92vw);
+  padding: 0;
+  max-height: 88dvh;
+  box-shadow: 0 38px 110px #000a;
+}
+dialog[open] {
+  animation: open 0.3s ease-out;
+}
+dialog::backdrop {
+  background: #000a;
+  backdrop-filter: blur(10px);
+}
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+dialog.orbit {
+  height: 100dvh;
+  width: 100vw;
+  max-height: none;
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+}
+.orbit .close {
+  right: 3vw;
+  top: 3vw;
+}
+.loading {
+  display: grid;
+  place-content: center;
+  height: 100%;
+  color: var(--accent);
+}
+@media (max-width: 680px) {
+  .orbit .close {
+    top: 16px;
+    right: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog[open] {
+    animation: none;
+  }
+}
